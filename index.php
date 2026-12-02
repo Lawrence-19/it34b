@@ -107,6 +107,20 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             <!-- Submit nga Button -->
             <button type="submit" class="btn btn-primary">Sign In</button>
         </form>
+        
+            <!-- ADD THIS OUTSIDE THE FORM -->
+    <hr>
+    <a href="<?= BASE_URL ?>/auth/google-redirect.php"
+       style="display:inline-block;padding:10px 16px;background:#4285F4;color:#fff;
+              text-decoration:none;border-radius:4px;">
+        Sign in with Google
+    </a>
+
+    <!-- Show error if Google login failed -->
+    <?php if (($_GET['error'] ?? '') === 'oauth'): ?>
+        <p style="color:red;">Google sign-in failed. Please try again.</p>
+    <?php endif; ?>
+        
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
 
 
